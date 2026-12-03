@@ -72,6 +72,16 @@
         </article>
       </div>
     </div>
+    <!-- 浮游生物调查：交接补件入口（未做完的鉴定随签收样品进入航次结案） -->
+    <div v-if="meta.key === 'plankton_survey'" class="plankton-handover-entry" data-testid="plankton-handover-entry">
+      <div class="phe-text">
+        <h3 class="dash-title">样品交接与航次结案补件</h3>
+        <p>已签收浮游样品未完成的鉴定，可通过「交接补件」报来更正并跟随签收记录交给真实接手人；船长结案后凭航次结案回执查询原提交请求、继续补入鉴定。</p>
+      </div>
+      <RouterLink class="btn primary phe-link" to="/handover" data-testid="plankton-handover-open">进入交接补件处理台</RouterLink>
+    </div>
+    <!-- 调查航次：交接补件与结案回执入口 -->
+    <VoyageHandoverPanel v-if="meta.key === 'research_voyage'" />
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -149,6 +159,7 @@
 
 <script setup lang="ts">
 import { useWorkbench } from '@/composables/useWorkbench'
+import VoyageHandoverPanel from '@/components/VoyageHandoverPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 
@@ -174,6 +185,7 @@ const {
   openCreate,
   submitCreate,
   runAction,
+  reload,
 } = useWorkbench(props.moduleKey)
 </script>
 
@@ -316,4 +328,28 @@ const {
   display: block;
   margin: 1px 0;
 }
+.plankton-handover-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #eef6f1 0%, #f7fbf8 100%);
+  border: 1px solid #cfe0d6;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.plankton-handover-entry .dash-title {
+  margin: 0 0 6px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.plankton-handover-entry p {
+  margin: 0;
+  font-size: 13px;
+  color: #50665e;
+  max-width: 760px;
+}
+.phe-link { text-decoration: none; white-space: nowrap; }
 </style>
